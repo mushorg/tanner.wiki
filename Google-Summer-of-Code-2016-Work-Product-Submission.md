@@ -130,6 +130,7 @@ https://github.com/mushorg/snare/commit/0b944137f50d00ab0793e6032249e580c531de83
 
 ## Auto-update
 Auto-update system allows to update SNARE without stopping it. User can configure update timeout. Possible timeouts is: D - day, H - hours, M- minutes. SNARE use gitpython for checking updates. If updates are available, gitpython downloads the updates and  SNARE restarts.
+https://github.com/mushorg/snare/commit/99a8c4fa1f38edc922516a467cfac8d918184023
 
 ## Misc
 https://github.com/mushorg/snare/commit/8136a52e0bd6dec802f1ed7f00bacce16cf8e295
