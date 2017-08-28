@@ -14,11 +14,11 @@ Attack is identified using the regex `.*(alias|cat|cd|cp|echo|exec|find|for|grep
 4. Tests https://github.com/mushorg/tanner/commit/8f096c728e4fd013f9cf3e75f4c6190d8cfc43ef 
 
 ## Base Emulator Architecture
-The previous base emulator didn’t specify a standard way of adding new emulator and the addition of each new emulator make it messier. So I designed a new architecture. This architecture follows find and emulate approach where each emulator has a scan method.
-* The base emulator calls scan method of each emulator against each GET, POST parameter and cookie value.
-* Then the base emulator calls corresponding emulator which returns a positive response earlier.
-* The handle method returns payload and boolean value that tells whether we have to inject payload into the same page or a new page. 
-* Depending upon the boolean value, payload is injected in the most recently visited page.
+The previous base emulator didn’t specify a standard way of adding new emulator and the addition of each new emulator make it messier. So I designed a new architecture. This architecture follows `find and emulate` approach where each emulator has a `scan` method.
+* The base emulator calls scan method of each emulator against each `GET`, `POST` parameter and `COOKIE` value.
+* Then the base emulator calls the emulator's `handle` which returned a positive response.
+* The `handle` method returns payload and a boolean value that tells whether we have to inject the payload into the same page or a new page. 
+* Depending upon the boolean value, the payload is injected into the most recently visited page.
  
 1. Architecture https://github.com/mushorg/tanner/commit/6471d69c560b580b21106282f895f50021dc4310 
 2. Cookie support for attacks https://github.com/mushorg/tanner/commit/4df7fcbea6403711146a8a767e6a861c5e9da0e4 
@@ -44,13 +44,13 @@ A new API server is formed to make it accesible only from localhost.
 4. Tests https://github.com/mushorg/tanner/commit/29da6bd41974acadce12c3bb1608ef6ae415dcdc 
 
 ## Tanner UI
-It involves building a UI for tanner so that data captured by the honeypot can be shown in a better way. The following pages were developed : 
+It involves building a UI for tanner so that data captured by the honeypot can be shown in a well-formatted manner. The following pages were developed : 
 * Page showing list of all snares connected to the Tanner
 * Page showing stats of a particular snare
 * Page showing list of session affiliated to a snare with custom filters
-* Page showing detailed info about a session
+* Page showing detailed information about a session
 
-Jinja template along with aiohttp server is used for development.
+Jinja template along with aiohttp server are used for development.
 1. UI code https://github.com/mushorg/tanner/commit/fc629f030e78e76a120558b265c6f5b8540a1e8b 
 2. Docs https://github.com/mushorg/tanner/commit/bf04e93fa3bfa1563d9d893def832e4103bc27e4 
 3. Improvements https://github.com/mushorg/tanner/commit/50b19e8bdf0ecf8f89b95e3e37992afc638c11e7 
