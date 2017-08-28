@@ -14,7 +14,12 @@ Attack is identified using the regex `.*(alias|cat|cd|cp|echo|exec|find|for|grep
 4. Tests https://github.com/mushorg/tanner/commit/8f096c728e4fd013f9cf3e75f4c6190d8cfc43ef 
 
 ## Base Emulator Architecture
-The previous base emulator didn’t specify a standard way of adding new emulator and the addition of each new emulator make it messier. So I designed a new architecture. This architecture follows find and emulate approach where each emulator has a scan method which is called by base emulator against each GET, POST parameter, and cookie value. The emulator whose scan method returns a positive result, we call corresponding emulator’s handle method which returns payload and a boolean value that tells whether we have to inject payload into the same page or a new page. Depending upon the boolean value, payload is injected into the most recently visited page. 
+The previous base emulator didn’t specify a standard way of adding new emulator and the addition of each new emulator make it messier. So I designed a new architecture. This architecture follows find and emulate approach where each emulator has a scan method.
+* The base emulator calls scan method of each emulator against each GET, POST parameter and cookie value.
+* Then the base emulator calls corresponding emulator which returns a positive response earlier.
+* The handle method returns payload and boolean value that tells whether we have to inject payload into the same page or a new page. 
+* Depending upon the boolean value, payload is injected in the most recently visited page.
+ 
 1. Architecture https://github.com/mushorg/tanner/commit/6471d69c560b580b21106282f895f50021dc4310 
 2. Cookie support for attacks https://github.com/mushorg/tanner/commit/4df7fcbea6403711146a8a767e6a861c5e9da0e4 
 3. Payload Injection page https://github.com/mushorg/tanner/commit/df372e53b83a1603239b14c3200e6b7149b4734b 
