@@ -25,11 +25,11 @@ The previous base emulator didn’t specify a standard way of adding new emulato
 3. Payload Injection page https://github.com/mushorg/tanner/commit/df372e53b83a1603239b14c3200e6b7149b4734b 
 
 ## Padding Oracle Emulator
-I'm thinking of implementing padding oracle emulator through cookies but Tanner doesn't support attacks through cookies, so first I implemented this feature. But then I was a little confused about confused what cookie should I set which can be attacked. It becomes a difficult task as we don't have an authentication mechanism which uses cookies. Currently, it has been left on hold.
+I'm thinking of implementing padding oracle emulator through cookies but Tanner didn't support attacks through cookies, so first I implemented this feature. But then I was a little confused about what cookie should I set which can be attacked. It becomes a difficult task as we don't have an authentication mechanism which uses cookies. Currently, it has been left on hold.
 1. Issue [#154](https://github.com/mushorg/tanner/pull/149)
 
 ## LFI Emulator
-Previously LFI emulator doesn't support proc emulation. So to fix it and make LFI emulator more efficient LFI emulator is reimplemented using docker.
+Previously LFI emulator didn't support proc emulation. So to fix it and make LFI emulator more efficient LFI emulator is reimplemented using docker.
 1. Code https://github.com/mushorg/tanner/commit/64fcf8d549e30b5aa902a281187500d5dd37af47
 
 ## Tanner API
@@ -56,7 +56,7 @@ Jinja template along with aiohttp server is used for development.
 3. Improvements https://github.com/mushorg/tanner/commit/50b19e8bdf0ecf8f89b95e3e37992afc638c11e7 
 
 ## PHP Code Injection Emulator
-It emulates PHP code injection vuln. Usually, this type of vuln is found where user input is directly passed to functions like `eval`, `assert`. To mimic the functionality, user input is converted to the following code `<?php eval('$a = user_input'); ?>` and then passed to [phpox](https://github.com/mushorg/phpox) to get php code emulation results.
+It emulates PHP code injection vulnerability. Usually, this type of vulnerability is found where user input is directly passed to functions like `eval`, `assert`. To mimic the functionality, user input is converted to the following code `<?php eval('$a = user_input'); ?>` and then passed to [phpox](https://github.com/mushorg/phpox) to get php code emulation results.
 1. Code https://github.com/mushorg/tanner/commit/d063e77daf801082ddaafcc1e8cbb6400bc63326
 
 ## Snare-Tanner Communication
@@ -92,7 +92,7 @@ detection = {
 3. Snare code https://github.com/mushorg/snare/commit/9a9797a64cf686e940dba920b7b46f248fb8d521 
 
 ## CRLF Emulator
-It emulates [CRLF vuln](https://www.owasp.org/index.php/CRLF_Injection). The attack is detected using `\r\n` pattern in the input. The parameter which looks suspicious is injected as a header with parameter name as header name and param value as header value.
+It emulates [CRLF vulnerability](https://www.owasp.org/index.php/CRLF_Injection). The attack is detected using `\r\n` pattern in the input. The parameter which looks suspicious is injected as a header with parameter name as header name and param value as header value.
 1. Code https://github.com/mushorg/tanner/commit/4e3e4ae45e55589886531a1597e854add690c457 
 2. Tests https://github.com/mushorg/tanner/commit/3f1473126de5310234db751ced99749e4efd72a0 
 3. Docs https://github.com/mushorg/tanner/commit/d2bea46dd3588f30bd95c447f301fd72de00b9ea
@@ -101,6 +101,6 @@ It emulates [CRLF vuln](https://www.owasp.org/index.php/CRLF_Injection). The att
 1. Fix docker issue https://github.com/mushorg/tanner/commit/5b0ed9ca91c7f08ac7101aa73ec2be957492b1e2 
 2. Fix session’s attack type attribute bug https://github.com/mushorg/tanner/commit/40062b8f28351b82a9b7e7cdd09ff47553a66e81 
 3. The databases (used in SQLI) and dockers (used in LFI and CMD EXEC) remain in the system even after shutdown. It deletes these unwanted things.  https://github.com/mushorg/tanner/commit/150c05caf945026836c5a9844540e4f93a66a976 
-4. Make emulator set flexible. Now user can select which vulns Tanner will emulate using config file easily. https://github.com/mushorg/tanner/commit/e82d5e49435a0fc073e7693743690aa93dc52bf9 
+4. Make emulator set flexible. Now user can select which vulnerabilities Tanner will emulate using config file easily. https://github.com/mushorg/tanner/commit/e82d5e49435a0fc073e7693743690aa93dc52bf9 
 5. Fix config structure https://github.com/mushorg/tanner/commit/79639f8c563565c6b7baedc1aa786855f87d9d27 
 6. Add an option in config so that user can specify the size of poolsize used for Redis connection. https://github.com/mushorg/tanner/commit/a88bbdc31c1ebda0c00b57abfc033081e1821845 
