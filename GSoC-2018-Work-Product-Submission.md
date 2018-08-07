@@ -78,6 +78,9 @@ This technique involves:
 
 ![](https://preview.ibb.co/bPzEVe/Crawler_tree.png)
 
+**Equation for user cf calculation:**
+* `Cf-u = 1 - MAX(Cf-a, Cf-c, Cf-t)`
+
 Code:
 1. Implementation of the new analyzing technique: https://github.com/mushorg/tanner/commit/2f97e815a0821f7ed559895fb9f1024ff1dd7174
 2. Improving available data for crawler-detection: https://github.com/mushorg/tanner/commit/cb3ef016bdde89597c81ca950d1cd4ca3545bb74
