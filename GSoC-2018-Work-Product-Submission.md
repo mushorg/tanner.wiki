@@ -63,8 +63,20 @@ Previous analyzing process used a basic approach to make simple suggestions abou
 This technique involves:
 * A binary-tree structured detection process, where every node is a detection test.
 * Assigning confidence-factor (`cf`), depending on the detection tests.
-* One binary tree for each of the `possible_owner`: 'attacker', 'crawler' and 'tool'.
+* One binary tree for each of the `possible_owner`: attacker and crawler/tool.
 * `possible_owner` 'user' is assigned `cf` value based on the `cf` values of the rest of the owners.
+
+**The following is the binary tree diagram for attacker detection:**
+
+(Note: cf is confidence factor of attacker)
+
+![](https://preview.ibb.co/jO9EVe/Attacker_tree.png)
+
+**The following is the binary tree diagram for crawler/tool detection:**
+
+(Note: cf-t is confidence factor of tool; cf-c is confidence factor of crawler)
+
+![](https://preview.ibb.co/bPzEVe/Crawler_tree.png)
 
 Code:
 1. Implementation of the new analyzing technique: https://github.com/mushorg/tanner/commit/2f97e815a0821f7ed559895fb9f1024ff1dd7174
