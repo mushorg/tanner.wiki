@@ -79,6 +79,9 @@ This technique involves:
 ![](https://preview.ibb.co/bPzEVe/Crawler_tree.png)
 
 **Equation for user cf calculation:**
+
+(Note: cf-u is the confidence factor of user)
+
 * `Cf-u = 1 - MAX(Cf-a, Cf-c, Cf-t)`
 
 Code:
