@@ -51,7 +51,7 @@ The XML input is detected by a regex pattern by checking the presence of xml and
 ## Template Injection Emulator
 
 Emulator for [Template Injection](https://portswigger.net/blog/server-side-template-injection) vulnerability. 
-Currently, it supports `tornado` and `mako` python templating engines and can be extended for other engines as well. We also tried other engines like `twig` templating engine of `PHP` which gets its results from php sandbox but the complex payloads were not working properly. Different engines have different injection formats hence different regex patterns are used for detection.
+Currently, it supports `tornado` and `mako` python templating engines and can be extended for other engines as well. We also tried other engines like `twig` templating engine used in `PHP` which will get its injection results from php sandbox but the complex payloads were not working properly. Different engines have different injection formats hence different regex patterns are used for detection.
 
 **Basic Injections -**
 
