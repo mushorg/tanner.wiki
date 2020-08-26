@@ -31,8 +31,8 @@ The way we decided to use them can be seen in the following diagram:
 ![New tanner setup](https://user-images.githubusercontent.com/16623935/91330585-46d44700-e7e7-11ea-843b-09a01e53f236.png)
 
 As it's clear from the above diagram that after analysis we are storing the data in the Postgres and then we are deleting the analyzed data from Redis.
-Now 
-The advantage of using the combination of both Postgres and Redis are
+
+The advantages of using the combination of both Postgres and Redis are
 
 * When TANNER receives a session from SNARE it will be able to store that session data in Redis with much higher speed.
 
@@ -46,7 +46,7 @@ TANNER API is used to access the data stored in the DB. Let's take an example to
 
 Now in the old (Only Redis) setup, we were extracting all the data from the DB, and then we were selecting only those keys that were required for that endpoint. But now with the new (Redis+Postgres) setup, we don't extract all the data. What we do is we run SQL queries on the data before actually extracting the data, this saves us from unnecessary processing.
 
-If you’d like to see the queries we are executing then please check out the code [here](https://github.com/mushorg/tanner/blob/develop/tanner/api/api.py#L49)    t    
+If you’d like to see the queries we are executing then please check out the code [here](https://github.com/mushorg/tanner/blob/develop/tanner/api/api.py#L49)   
 
 __Detail about the format__
 
