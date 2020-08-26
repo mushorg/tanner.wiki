@@ -54,7 +54,7 @@ We decided to store all the data in 4 tables named `sessions`, `cookies`, `owner
 
 ![postgres table](https://user-images.githubusercontent.com/16623935/91330802-89961f00-e7e7-11ea-95b7-ca194da79c40.png)
 
-If you'd like to see the initial discussion about this format then checkout this small [gist](https://gist.github.com/mzfr/e7cb772a6c452a12c75230430260022b) that I made.
+If you'd like to see the initial discussion about this format then check out this small [gist](https://gist.github.com/mzfr/e7cb772a6c452a12c75230430260022b) that I made.
 
 
 ### Pull Request submitted
@@ -81,3 +81,4 @@ __Minor changes__
 
 * Use aioftp instead of FTP, continuing the work from [PR-385](https://github.com/mushorg/tanner/pull/385/). [PR-398](https://github.com/mushorg/tanner/pull/398)
 
+* Add support for twig template injection [PR-401](https://github.com/mushorg/tanner/pull/401)
