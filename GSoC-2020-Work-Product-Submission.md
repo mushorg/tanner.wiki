@@ -1,5 +1,3 @@
-# GSoC 2020 Work Product Submission
-
 Hey everyone, I have worked on improving the storage functionality of tanner.
 
 Here are the details about all the work that I have done:
