@@ -1,23 +1,8 @@
 **Mentors:** [@afeena](https://github.com/afeena), [@mzfr](https://github.com/mzfr)
 
-Hello there! Over the summer of 2021, I worked on improving the cloning and serving capabilities of Snare.
+Hello there! Over the summer of 2021, I worked on improving the cloning and serving capabilities of [Snare](https://github.com/mushorg/snare).
 
 Specifically, I worked on introducing headless cloning through Pyppeteer, upgrading aiohttp to a version compatible with Tanner and adding support for newer versions of Python. Apart from these, I also worked on a few issues that helped make Snare more complete and provide a better overall user experience.
-
-## Table of Contents
-
-* [Headless cloning](#headless-cloning)
-* [Architectural redesign](#architectural-redesign)
-* [Retrying URLs](#retrying-urls)
-* [aiohttp and Python 3.9](#aiohttp-and-python-39)
-* [Error handling](#error-handling)
-* [Redirects](#redirects)
-* [Fingerprinting](#fingerprinting)
-* [Unittesting](#unittesting)
-* [Bug fixes and minor improvements](#bug-fixes-and-minor-improvements)
-* [Documentation](#documentation)
-* [Future](#future)
-  * [Framework integration](#framework-integration)
 
 ## Headless cloning
 
@@ -42,23 +27,27 @@ We collectively decided to proceed with the 2nd approach in lieu of cleaner desi
 
 ## Retrying URLs
 
-Headless cloning brought along a few challenges, one of them being request failures (from timeouts for example). initially, quite a number of requests err-ed out, resulting in the webpage not being scraped. To tackle this, a `try_count` key was added to the URL item (a dictionary) in the URLs queue. If there is an error in fetching the data, the same URL is added to the queue again with the `try_count` increased by 1. A single URL can be tried for a maximum of 3 times before it is discarded.
+Headless cloning brought along a few challenges, one of them being request failures (from timeouts for example). Initially, quite a number of requests err-ed out, resulting in the webpage not being scraped. To tackle this, a `try_count` key has been added to the URL item (a dictionary) in the URLs queue. If there is an error in fetching the data, the same URL is added to the queue again with the `try_count` increased by 1. A single URL can be tried for a maximum of 3 times before it is discarded.
 
 ```python
-url_item = {"url": "example.com", "level": 0, "try_count": 1}
+url_item = {
+    "url": "example.com",
+    "level": 0,
+    "try_count": 1
+}
 ```
 
-A change, as small and simple as this, resulted in a natural increase in the number of pages cloned and thus, better reliability in the cloning process.
+A change, as small and simple as this, resulted in an increase in the number of pages cloned and provided better reliability in the cloning process.
 
 **Link to PR:** [#298](https://github.com/mushorg/snare/pull/298)
 
 ## aiohttp and Python 3.9
 
-Two of the most daunting tasks in my proposal were upgrading the aiohttp library to v3.7.4, the same version used by Tanner, and adding support for newer versions of Python - v3.8 and v3.9. As encountered in [#244](https://github.com/mushorg/snare/issues/244), there was issue with Snare serving empty pages or connection reset errors with the root cause being the Python and aiohttp versions. To everyone's relief, the task turned to be very easy as Snare worked out of the box with Python 3.9 and aiohttp v3.7.4. :smile:
+Two of the most daunting tasks in my proposal were upgrading the aiohttp library to v3.7.4, the same version used by Tanner, and adding support for newer versions of Python - v3.8 and v3.9. As encountered in [#244](https://github.com/mushorg/snare/issues/244), there was an issue with Snare serving empty pages or connection reset errors with the root cause being the Python and aiohttp versions. To everyone's relief, the task turned to be very easy as Snare worked out of the box with **Python 3.9** and **aiohttp v3.7.4**. :smile:
 
 ## Error handling
 
-While testing, I came across a strange issue where the meta info was not written onto `meta.json` in the event a `KeyboardInterrupt` was raised. After some research and the help of my mentors, we identified the issue to be with exception handling in asyncio event loops. `asyncio.run_until_complete` delegates an exception from the point where it raised to the point where the loop run is invoked. This meant that the KeyboardInterrupt could not be handled within the cloner.
+While testing, I came across a strange issue where the meta info was not written into `meta.json` in the event a `KeyboardInterrupt` was raised. After some research and the help of my mentors, we identified the issue to be with exception handling in asyncio event loops. `asyncio.run_until_complete` delegates an exception from the point where it raised to the point where the loop-run is invoked. This meant that the keyboard-interrupt could not be handled within Cloner.
 
 To overcome this issue, a `close` method was introduced in the CloneRunner class to close all open connections and write the meta info.
 
@@ -75,14 +64,14 @@ For example, if `/` redirected to `/new/home/`, `meta.json` would look like this
 
 ```json
 {
-  "/":{
-    "redirect":"/new/home/"
+  "/": {
+    "redirect": "/new/home/"
   },
-  "/new/home/":{
-    "hash":"abc123",
-    "headers":[
+  "/new/home/": {
+    "hash": "abc123",
+    "headers": [
       {
-        "Server":"ABC"
+        "Server": "ABC"
       }
     ]
   }
@@ -102,7 +91,7 @@ Though a 400 exception cannot be completely handled right now in aiohttp, 302, 4
 
 **Link to PR:** [#308](https://github.com/mushorg/snare/pull/308)
 
-## Unittesting
+## Unit Testing
 
 The architectural changes to accomodate headless cloning required the tests to be rewritten partially. I learnt a lot about writing **proper** tests from my mentors during this period.
 
@@ -114,11 +103,11 @@ CSS validation by cloner now properly logs errors and warnings into the log file
 
 **Link to PR:** [#297](https://github.com/mushorg/snare/pull/297)
 
-There was issue with the `Transfer-Encoding` header while serving webpages with Snare. Websites can opt to transfer data in chunks so that data from various sources can reach the viewer reliably. However, when data was sent in chunks, the `Content-Length` header must not be present as all the relevant info for data transfer is present in the chunks themselves. Since all site data is aggregated in a single file by cloner, the `Transfer-Encoding` header was dropped.
+There was an issue with the `Transfer-Encoding` header while serving webpages with Snare. Websites can opt to transfer data in chunks so that data from various sources can reach the viewer reliably. However, when data was sent in chunks, the `Content-Length` header must not be present as all the relevant info for data transfer is present in the chunks themselves. Since all of the site data is aggregated in a single file by cloner, the `Transfer-Encoding` header was dropped.
 
-Since newer versions of libraries might contain crucial vulnerability fixes, it is always good to update them but this is a hassle for the developers and maintainers. Creating `requirements.txt` without version specifications might lead to breaking changes from newer major versions while setting them might prevent minor updates and bug fixes. To establish a middle-ground, the tilde (`~`) specifier can be used. Refer to [PR#306](https://github.com/mushorg/snare/pull/306) for a better explanation.
+Since newer versions of libraries might contain crucial vulnerability fixes, it is always good to update them but this is a hassle for the developers and maintainers. Creating `requirements.txt` without version specifications might lead to breaking changes from newer major versions while setting them might prevent minor updates and bug fixes. To establish a middle-ground, the tilde (`~`) specifier can be used. Refer to the description of the PR below for a better explanation.
 
-**Link to PR:** [#306](https://github.com/mushorg/snare/pull/306): Newer libraries, lax requirements and encoding fix
+**Link to PR:** [#306](https://github.com/mushorg/snare/pull/306)
 
 ## Documentation
 
@@ -137,7 +126,7 @@ In this 10-week period, there were a few ideas that we discussed but could not p
 
 ### Framework integration
 
-Currently, given a website, Snare clones and serves it working in tandem with Tanner. The idea here is to leverage Snare's capabilities to communicate with Tanner, prepare responses and integrate it into another website's source.
+Currently, given a website, Snare clones and serves it, working in tandem with Tanner. The idea here is to leverage Snare's capabilities to communicate with Tanner and prepare responses, and integrate it into another website's source.
 
 At the moment, Flask and Django are good candidates for integration since Snare is written in Python.
 
